@@ -3,33 +3,82 @@ name: tr-viral-animasyon-shorts
 description: >
   YouTube Türkiye'deki 90 saf animasyon kanalının 2.251 Shorts videosu ve aynı kanallardaki
   en çok patlayan vs en çok çakılan 28 videonun (OpenCV + Whisper) derin analiziyle çıkarılmış
-  veri tabanlı Türkçe viral animasyon Shorts üretim skill'i. Senaryo, sürekli sinematik
-  kamera geçişli (slayt olmayan!) 9:16 2D animasyon ve doğrudan sesli + SFX'li 1080x1920 MP4
-  video render'ı üretmek için kullan.
+  veri tabanlı Türkçe viral animasyon Shorts üretim skill'i. Önce 3 görsel tema önerip seçtirir,
+  ardından sürekli sinematik geçişli (slayt olmayan!) 9:16 2D animasyonu kodlar, kendi ürettiği
+  kareleri gözüyle denetleyip hataları düzeltir ve doğrudan sesli + SFX'li 1080x1920 MP4 render alır.
 ---
 
-# Türkçe Viral Animasyon Shorts Üretim Skill'i (v2 — Sinematik Geçiş + Otomatik MP4 Render)
+# Türkçe Viral Animasyon Shorts Üretim Skill'i (v3 — 3 Tema Seçimi + Görsel Öz-Denetim + MP4 Render)
 
 Bu skill, YouTube Türkiye'deki **90 saf animasyon kanalından çekilen 2.251 Shorts videosu** (79'u 50.000 abone altı yükselen kanal) ve aynı kanallardan eşleştirilmiş **14 Kazanan (medyan ~1M izlenme) vs 14 Kaybeden (medyan ~1.7K izlenme)** videonun kare-kare görsel (OpenCV) ve ses transkripti (Whisper) analizinden türetilmiştir.
 
-Kullanıcı bir konu verdiğinde (veya sıfırdan viral konu istediğinde) aşağıdaki **8 veri ve sinematografi kuralına eksiksiz uyarak** üretim yap.
+---
+
+## 0. ZORUNLU 3 AŞAMALI STÜDYO İŞ AKIŞI (ASLA ATLAMADAN İLERLE!)
+
+Kullanıcı bir konu verdiğinde hemen rastgele koda dalma; aşağıdaki **3 aşamalı profesyonel yönetmen döngüsünü** uygula:
+
+### AŞAMA 1 — Önce 3 Farklı Görsel Tema Öner ve Seçtir!
+*(Kullanıcı açıkça "tema sorma, direkt üret" demediyse bu adımı mutlaka yap.)*
+
+Verilen konuya özel **3 belirgin görsel sanat yönetimi / tema seçeneği** hazırla:
+- **Tema 1 — Sıcak Masal / Editoryal Kitap İllüstrasyonu:** Kurzgesagt + pastel gece/kehribar tonları, yuvarlak katmanlı karakterler, yumuşak gölgeler (`Sat ~85`).
+- **Tema 2 — Modern 2D Çizgi Roman / Bilim Vektörü:** Temiz renk blokları, keskin vurgulu konturlar, dinamik diyagram/infografik entegrasyonu (`Sat ~94`).
+- **Tema 3 — Sinematik Atmosferik / Minimal Işık-Gölge:** Derin arka planlar, dramatik ışık huzmeleri, yumuşak bokeh parçacıkları, yüksek kontrastlı sinema kadrajı (`Sat ~88`).
+
+**Görsel Önizleme Kuralı:**
+- **Terminal / Ajan ortamındaysan (Claude Code, Antigravity, Cursor):** Sadece yazıyla anlatma! 3 temanın konuya özel açılış karesini yan yana çizen küçük bir `stil_secenekleri.html` (veya tek bir 3'lü `stil_onizleme.png` görseli) oluşturup kullanıcıya **gözüyle görüp `1 / 2 / 3` seçmesi** için sun!
+- **Web tarayıcıdaysan (`claude.ai` / `chatgpt.com`):** 3 temayı net renk kodları, karakter/atmosfer tarifi ve 1 cümlelik kanca farkıyla (veya tek bir SVG 3'lü önizleme kartıyla) sunup hangisini seçtiğini sor.
+
+Kullanıcı seçimini yaptıktan sonra Aşama 2'ye geç.
+
+---
+
+### AŞAMA 2 — Veri Kurallarına Uygun, Sürekli Sinematik Animasyonu Kodla (`shorts.html`)
+Aşağıdaki Bölüm 1–6'daki tüm veri ve sinematografi kurallarına uyarak tek dosya deterministik `1080×1920` HTML5 Canvas animasyonunu (`shorts.html`) üret.
+
+---
+
+### AŞAMA 3 — KENDİ GÖZÜNLE GÖRSEL ÖZ-DENETİM (VISUAL SELF-QA) VE DÜZELTME DÖNGÜSÜ!
+*(Terminal/ajan ortamında ZORUNLU — kör kodlama yapıp doğrudan video teslim etmek YASAKTIR!)*
+
+Animasyonu kodladıktan sonra **henüz MP4 render almadan ve kullanıcıya teslim etmeden önce:**
+1. Şu komutu çalıştırarak animasyonun **9 kritik anından** (açılış, geçişler, doruk, final + kırmızı YouTube Shorts safe-zone çizgileriyle) tek bir `3×3` kontakt sayfası çıkar:
+   ```bash
+   python scripts/qa_contact_sheet.py shorts.html -o qa_grid.png
+   ```
+2. Çıkan **`qa_grid.png`** görselini **kendi dosya/görsel okuma aracınla KENDİ GÖZÜNLE İNCELE!**
+3. Her kareyi şu **7 acımasız kriterle** denetle:
+   - **Safe-Zone & Çakışma:** Altyazı karakterin yüzünü veya ana objeyi kapatıyor mu? Kırmızı alt (`%82`) veya sağ (`%84`) YouTube arayüz çizgisine taşan öğe var mı?
+   - **Çizim Kalitesi:** Kaba dikdörtgen/çöp adam gibi basit, tatminsiz duran bir obje var mı?
+   - **Geçiş Sürekliliği:** Geçiş karelerinde siyah boşluk, kopuk katman veya slayt gibi sert kesme görünüyor mu?
+   - **Renk & Kontrast:** Aşırı neon slop (`Sat > 110`) veya arka planla karışıp okunmayan yazı var mı?
+   - **Türkçe Karakterler:** `İ, Ğ, Ü, Ş, Ö, Ç` harfleri eksiksiz ve temiz mi?
+   - **Tutarlılık:** Karakterin kıyafeti, yüzü, renkleri tüm karelerde tutarlı mı?
+   - **İlk Bakış Etkisi:** *"Ben bunu telefonumda görsem kaydırmayı durdurur muyum?"*
+4. **Düzeltme Döngüsü:** En ufak bir tutarsızlık, taşma veya görsel zayıflık görürsen bulduğun sorunları not et, `shorts.html` kodunu **kendi başına düzelt**, tekrar `qa_contact_sheet.py` çalıştır ve güncellenmiş `qa_grid.png`'yi yeniden gözünle onayla (maksimum 2 düzeltme turu).
+5. **Final MP4 Render:** Kendi gözünle onayladıktan sonra doğrudan YouTube'a yüklemeye hazır sesli + SFX'li `1080×1920 MP4` çıktısını al:
+   ```bash
+   python scripts/render_shorts.py shorts.html -o cikti_shorts.mp4
+   ```
+   *(Kullanıcı kendi ses kaydını verdiyse: `--voice kullanici_sesi.wav`)*
 
 ---
 
 ## 1. Süre Kuralı — "Ölüm Vadisi"nden Kaçın
 
 Veride süre dağılımı net bir **U-Eğrisi** oluşturur:
-- **Mod A — Hızlı Vuruş (`16–25 sn`):** En yüksek viralite oranı (**%18,6**). Tek bir vurucu komedi anı, evrensel yaşanmışlık ("relatable") veya şok eden tek bilimsel gerçek için kullan.
-- **Mod B — Hikaye / Twist (`52–72 sn`):** En yüksek medyan izlenme (**29.518**) ve beğeni oranı. Gerçek bir karakter, çatışma, somut detay ve son saniyede vurucu bir kırılma (twist) içeren mini öyküler için kullan.
+- **Mod A — Hızlı Vuruş (`16–25 sn`):** En yüksek viralite oranı (**%18,6**). Tek bir vurucu komedi anı, evrensel yaşanmışlık veya şok eden tek bilimsel gerçek için kullan.
+- **Mod B — Hikaye / Twist (`52–72 sn`):** En yüksek medyan izlenme (**29.518**) ve beğeni oranı. Gerçek karakter, çatışma, somut detay ve son saniyede vurucu twist içeren öyküler için kullan.
 - **YASAK BÖLGE (`30–45 sn` — Ölüm Vadisi):** Viralite **%10,4**'e, medyan izlenme **2.840**'a çöker. **Asla 32–45 saniyelik senaryo yazma.**
 
 ---
 
 ## 2. İlk 2.5 Saniye Kancası (Hook) — "In Medias Res" Kuralı
 
-Kazanan videolarda konuşma ortalama **0.0–0.5 sn** içinde başlar ve ilk 3 saniyede görsel hareket enerjisi kaybedenlerden **%17 daha yüksektir**.
+Kazanan videolarda konuşma ortalama **0.0–0.5 sn** içinde başlar ve ilk 3 saniye hareket enerjisi kaybedenlerden **%17 daha yüksektir**.
 
-### 5 Kanıtlanmış Türkçe Kanca Şablonu (Birini Seç)
+### 5 Kanıtlanmış Türkçe Kanca Şablonu
 1. **Kırılan Rutin (613x kanıtlı):** `"[Kişi] [X] yıldır her sabah [saat/rutin] yapardı… bugün yapmadı."`
 2. **Diyalogla Olayın Ortasına Düşme (0.0s Aksiyon):** `"— Hadi ayakkabıları çıkarın ayıp olmasın. — Anne, çorabım delik!"`
 3. **Bildik Gerçeği Ters Yüz Etme (4–6 Kelime Şok):** `"Gökyüzü aslında mor olmalıydı."` / `"Futbol topu aslında küptü."`
@@ -38,92 +87,61 @@ Kazanan videolarda konuşma ortalama **0.0–0.5 sn** içinde başlar ve ilk 3 s
 
 ### KESİNLİKLE YASAK AÇILIŞLAR
 - `"Merhaba arkadaşlar, bugün sizlere..."`
-- `"X hakkında şunu biliyor muydunuz?"` (Ansiklopedi girişi — kaybedenlerde 200x düşük performans!)
+- `"X hakkında şunu biliyor muydunuz?"` (Ansiklopedi girişi — 200x düşük performans!)
 - İlk 2 saniyede sessizlik, sabit başlık kartı veya `"Part 2 / Tam hali kanalımda"` fragman girişi.
 
 ---
 
-## 3. Senaryo ve Dil Kuralları (Somutluk + Doğal Tempo)
+## 3. Senaryo, Tempo ve Final Kuralları
 
-- **Konuşma Hızı:** **`1.9 – 2.1 kelime/saniye`** (Mod A `22 sn` = **38–46 kelime**; Mod B `60 sn` = **110–130 kelime**). Aşırı hızlı robotik okuma (`>2.35 kelime/sn`) kaybedenlerde yaygındır — cümleler kısa, vurgulu ve nefesli olmalı.
-- **Somut Detay Kuralı (Show, Don't Lecture):** Soyut ansiklopedi açıklaması yerine spesifik saat, rakam, mekan, jest kullan (`07.12`, `8 dakika`, `9 kat`, `2.190 tane`).
-
----
-
-## 4. Final Cümlesi Kuralı — Vaaz ve Zorlama CTA Yasak!
-
-- **1–4 Kelimelik Tokat Gibi Punchline / Twist:** `"Beynin ortalamayı alıyor: Mavi."` / `"2.190 tane anne. Saydım."` / `"Oğlunuz gitmeyi seçmiş."`
-- **İronik Döngü:** Başta söylenen iddiayı veya sözü son saniyede ters köşeyle kapat.
-- **KESİNLİKLE YASAK:** `"Beğendiyseniz abone olmayı unutmayın"`, dev kırmızı `"TAKİP ET"` butonu, zorlama `"Yorumlara yaz"`, uzun ahlak dersi.
+- **Konuşma Hızı:** **`1.9 – 2.1 kelime/saniye`** (Mod A `22 sn` = **38–46 kelime**; Mod B `60 sn` = **110–130 kelime**).
+- **Somut Detay (Show, Don't Lecture):** Soyut genel cümleler yerine spesifik saat, rakam, mekan, jest kullan (`07.12`, `8 dakika`, `9 kat`, `2.190 tane`).
+- **Final Cümlesi:** `"Beğendiysen abone ol"`, dev kırmızı `"TAKİP ET"` butonu veya ahlak dersi **YASAK!** Yerine **1–4 kelimelik tokat gibi punchline / twist** (`"Beynin ortalamayı alıyor: Mavi."` / `"Saydım."` / `"Oğlunuz gitmeyi seçmiş."`).
 
 ---
 
-## 5. Sinematografi ve Sürekli Geçiş Kuralları (SLAYT GİBİ HARD-CUT YASAK!)
+## 4. Sinematografi ve Sürekli Geçiş Kuralları (SLAYT GİBİ HARD-CUT YASAK!)
 
-**EN KRİTİK GÖRSEL KURAL:** PowerPoint slaytı çevirir gibi her 2 saniyede bir ekranı `şak` diye bambaşka bir sahneye kesmek (**hard cut**) KESİNLİKLE YASAKTIR! Animasyon tek bir yaşayan 2D dünya içinde akmalıdır.
+PowerPoint slaytı çevirir gibi her 2 saniyede bir ekranı `şak` diye bambaşka bir sahneye kesmek (**hard cut**) KESİNLİKLE YASAKTIR! Her iki sahne arasında **`0.45 – 0.75 sn` bağlantılı sinematik köprü** kur:
+1. **Dikey Kamera Yükselişi / İnişi (Vertical Ascent/Descent):** Yerdeki karakterden bulutları delip uzaya/Güneş'e sürekli kamera yükselişi.
+2. **Nesne Takip Çekimi (Tracking Shot):** Hareketli objeyi (foton, araba, kuş) kamera takip ederek yeni mekana taşı.
+3. **Makro Dalış / Geri Çekilme (Match-Cut Zoom-In / Pull-Back):** Bir objenin (atmosfer, göz bebeği) içine zoom yapıp yeni sahneyi oradan aç; veya geri çekilip geniş sahneye dön.
+4. **Şekil Dönüşümü (Visual Morph):** Önceki sahnenin dalgaları/objeleri kaybolmadan doğrudan yeni sahnenin elemanına dönüşsün.
+5. **Dairesel İris / Maske Açılışı (Organic Reveal):** Dairesel bir obje genişleyerek yeni dünyayı maske içinden açsın.
 
-### Zorunlu 5 Sinematik Geçiş Tekniği (Her Sahne Arasında Kullan!)
-Her iki sahne arasında **`0.45 – 0.75 saniyelik` bağlantılı sinematik köprü** kur:
-1. **Dikey Kamera Yükselişi / İnişi (Vertical Camera Pan / Ascent):** Önceki sahneden yukarı/aşağı kayarak yeni katmana çık (ör. yerdeki çocuktan bulutları delip uzaya/Güneş'e yükselmek — tek sürekli dünya koordinatı!).
-2. **Nesne Takip Çekimi (Tracking Shot):** Sahnedeki hareketli objeyi (foton, araba, kuş, mermi, kağıt) kamera takip ederek yeni mekana taşı (ör. Güneş'ten çıkan ışık demetini Dünya atmosferine kadar takip etmek).
-3. **Makro Dalış / Geri Çekilme (Match-Cut Zoom-In / Pull-Back):** Önceki sahnedeki bir objenin içine sonuna kadar zoom yapıp yeni sahneyi onun içinden aç (ör. Dünya atmosfer çizgisine zoom yapıp `N₂/O₂` moleküllerine dalmak; ya da göz bebeğinden geri çekilip gökyüzüne çıkmak!).
-4. **Şekil Dönüşümü (Visual Morph / Bridge):** Önceki sahnedeki çizgiler/parçacıklar kaybolmadan doğrudan yeni sahnenin elemanına dönüşsün (ör. saçılan 6 renkli ışık dalgalarının eğilip doğrudan 6 renkli bar grafiği sütunlarına dönüşmesi).
-5. **Dairesel İris / Maske Açılışı (Organic Reveal):** Sahnedeki dairesel bir obje (göz bebeği, güneş, ay, ışık halkası) büyüyerek yeni sahneyi maske içinden açsın.
-
-### Görsel Tempo, Renk Paleti ve Güvenli Alan (OpenCV Bulguları)
-- **Görsel Ritim:** Her **`1.8 – 2.4 saniyede`** bir yeni görsel olay, kamera fazı veya anlatı adımı yaşansın (asla 3 saniye boyunca durağan resim kalmasın).
-- **Dengeli Sinematik Renk Paleti (Neon Slop YASAK):** Veride kaybedenler aşırı neon (`Sat: 116`), kazananlar dengeli/sıcak sinematik palet (`Sat: ~80–98`) kullanır. Sıcak kitap illüstrasyonu / Kurzgesagt paleti seç.
-- **Karakter Kalitesi:** Asla kaba çöp adam / düz dikdörtgen kullanma. Katmanlı vektör karakter (saç, göz kırpma, mimik, yumuşak gölge, paralaks bulut/parçacık).
-- **9:16 Safe Zone:** Ana aksiyon `y = %18–%68`, büyük sarı-beyaz vurgulu Türkçe altyazı (`2–4` kelimelik parçalar) `y = %70–%78`, sağ kenar (`x > %84`) ve alt kısım (`y > %82`) YouTube Shorts arayüzü için boş.
+**Renk & Kalite (OpenCV Bulguları):**
+- Aşırı neon AI slop (`Sat: 116`) kaybeder; **dengeli sinematik palet (`Sat: ~80–98`)** kazanır.
+- Katmanlı vektör karakter (saç, göz kırpma, mimik, yumuşak gölge) + her sahnede sürekli mikro kamera hareketi (`easeInOutCubic`).
+- **9:16 Safe Zone:** Ana aksiyon `y = %18–%68`, sarı (`#FACC15`) vurgulu kalın Türkçe altyazı (`2–4` kelime) `y = %70–%78`, alt `%18` ve sağ `%16` boş.
 
 ---
 
-## 6. Başlık ve Paketleme Kuralı (Veri Kanıtlı)
+## 5. Başlık ve Paketleme Kuralı (Veri Kanıtlı)
 
-- **Kısa Başlık (`<40 karakter`):** 40 karakter altı başlıklar `>70` karakterden **5,8 kat** daha çok izlenir.
-- **Başlıkta `#Hashtag` KOYMA:** Hashtagsiz başlıklar **2,4 kat** daha çok izlenir (hashtagleri sadece açıklamanın en altına 3–4 adet koy).
-- **Soru (`?`) yerine Keskin İfade (`…` veya `!`):** Ünlem/yarım cümle başlıkları soru başlıklarından **2,1 kat** üstündür.
+- **Kısa Başlık (`<40 karakter`):** `26.026` medyan vs uzun başlık `4.500` (**5,8x fark**).
+- **Başlıkta `#Hashtag` KOYMA:** Hashtagsiz `14.997` vs hashtagli `6.314` (**2,4x fark**). Hashtagleri sadece açıklamanın en altına (3–4 adet) koy.
+- **Soru (`?`) yerine Keskin İfade (`…` veya `!`):** **2,1x** daha yüksek medyan izlenme.
 
 ---
 
-## 7. Teslimat ve Doğrudan MP4 Render Standardı
+## 6. Teknik Deterministik API Standardı (`shorts.html`)
 
-Kullanıcı *"Shorts animasyonu yap"* dediğinde, sadece HTML verip bırakma — **çalıştığın ortama göre doğrudan YouTube'a yüklenebilir video çıktısı sun**:
-
-### A) Deterministik Animasyon Kodu (`shorts.html`)
-Her zaman tek dosya `1080×1920` HTML5 Canvas animasyonu üret ve şu iki global kancayı mutlaka `window` üzerine ekle (otomatik MP4 render motoru bunları kullanır):
+Ürettiğin her `shorts.html` dosyası, `qa_contact_sheet.py` ve `render_shorts.py` araçlarının doğrudan çalışması için `window` üzerinde şu iki kancayı mutlaka tanımlamalıdır:
 ```javascript
 window.__SHORTS_META = {
-  duration: 22.0, // toplam saniye
+  duration: 22.0,
   fps: 30,
   lines: [
-    { start: 0.2, end: 2.0, text: "Gökyüzü aslında mor olmalıydı." },
+    { start: 0.15, end: 2.10, text: "Gökyüzü aslında mor olmalıydı." },
     // ... tüm seslendirme satırları
   ],
   sfx: [
-    { time: 2.0, type: "whoosh" },
-    { time: 18.8, type: "boom" }
+    { time: 2.15, type: "whoosh" },
+    { time: 18.90, type: "boom" }
   ]
 };
 window.__renderFrame = function(t) {
-  // t saniyesindeki tam 1080x1920 kareyi canvas'a deterministik olarak çizer!
+  // t saniyesindeki tam 1080x1920 kareyi canvas'a deterministik çizer!
 };
 ```
-Ayrıca HTML'in içinde tarayıcıdan izleyenler için `▶ Oynat` ve `⬇ Video kaydet (WebM)` butonları da bulunsun (oynatılırken/render edilirken tuval üzerinde hiçbir UI görünmez).
-
-### B) Otomatik `1080×1920 MP4` Render (Claude Code / Antigravity / Terminal Ortamı)
-Eğer terminal erişimin varsa, `shorts.html` dosyasını oluşturduktan hemen sonra bu skill ile gelen **`scripts/render_shorts.py`** scriptini çalıştırıp **gerçek Türkçe seslendirmeli (`edge-tts` veya kullanıcının kendi sesi) + organik SFX'li + altyazılı, YouTube'a doğrudan yüklenmeye hazır `.mp4` dosyasını** üret ve kullanıcıya teslim et!
-```bash
-python scripts/render_shorts.py shorts.html -o cikti_shorts.mp4
-```
-*(Kullanıcı kendi ses kaydını vermek isterse: `--voice kendi_sesim.wav`)*
-
----
-
-## 8. Son Kontrol (Teslim Etmeden Önce)
-- [ ] Süre `32–45 sn` Ölüm Vadisi'nden uzak mı (`16–25 sn` veya `52–72 sn`)?
-- [ ] Sahne geçişleri **slayt gibi hard-cut değil**, kamera/nesne bağlantılı **sinematik geçişli** mi?
-- [ ] İlk cümle yasaklı klişelerden arındırılmış ve `0.0–0.5 sn` içinde başlıyor mu?
-- [ ] Final cümlesi `"abone ol/takip et"` değil, `1–4` kelimelik keskin punchline mı?
-- [ ] Renk paleti aşırı neon değil, dengeli sinematik mi?
-- [ ] `window.__SHORTS_META` ve `window.__renderFrame(t)` tanımlı mı, terminal ortamındaysan `.mp4` render alındı mı?
+*(Web tarayıcıdan izleyenler için istersen kenarda `▶ Oynat` ve `⬇ Video kaydet` kontrolleri ekle, ama `window.__renderFrame(t)` çağrıldığında tuval üstünde hiçbir UI kalabalığı olmasın.)*

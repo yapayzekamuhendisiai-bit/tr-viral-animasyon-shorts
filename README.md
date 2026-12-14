@@ -4,28 +4,36 @@ YouTube Türkiye'deki **90 saf animasyon kanalının 2.251 Shorts videosu** (79'
 
 ---
 
+## ✨ v3 Özellikleri (Otonom Stüdyo İş Akışı)
+1. **Önce 3 Farklı Görsel Tema Önerir:** Koda dalmadan önce konuya özel 3 farklı sanat yönetimi / renk paleti (görsel önizlemeli) sunar, siz seçersiniz.
+2. **Sıfır Slayt — Sürekli Sinematik Geçişler:** PowerPoint gibi sahne kesmek yasaktır; kamera yükselişi, makro dalış, nesne takibi ve dairesel açılışlarla tek bir yaşayan 2D dünya kurar.
+3. **Kendi Çizdiği Kareleri Gözüyle Denetler (Visual Self-QA):** `scripts/qa_contact_sheet.py` ile 9 kritik kareden YouTube Shorts safe-zone çizgili `qa_grid.png` çıkarır, **kendi gözüyle bakıp** taşma/tutarsızlık/çizim zayıflığı varsa kendi başına düzeltir.
+4. **Doğrudan Sesli `1080×1920 MP4` Render:** Onaylanan animasyonu `scripts/render_shorts.py` ile Türkçe seslendirme (`edge-tts` veya `--voice kendi_sesin.wav`) + organik SFX + `-14 LUFS` mastering ile YouTube'a yüklemeye hazır MP4 olarak çıkarır.
+
+---
+
 ## 🚀 Nasıl Kurulur ve Kullanılır?
 
-### 1) Claude Code / Antigravity / Cursor (Tek Komutla — Doğrudan MP4 Render Destekli!)
+### 1) Claude Code / Antigravity / Cursor (Tek Komutla — Tam Otonom MP4 + Visual QA!)
 ```bash
 npx skills add yapayzekamuhendisiai-bit/tr-viral-animasyon-shorts
 ```
 veya `skills/tr-viral-animasyon-shorts/` klasörünü doğrudan `~/.claude/skills/` dizinine kopyalayın.
 
-Terminal/ajan ortamında skill otomatik olarak hem sürekli sinematik geçişli (slayt olmayan!) animasyonu üretir hem de yerleşik **`scripts/render_shorts.py`** motoruyla **Türkçe seslendirmeli (`edge-tts` veya kendi sesin) + ses efektli + altyazılı `1080×1920 .mp4`** videosunu doğrudan render eder:
+Gerekli tek seferlik Python paketleri (Visual QA + MP4 render için):
 ```bash
-pip install playwright edge-tts
-python skills/tr-viral-animasyon-shorts/scripts/render_shorts.py shorts.html -o cikti.mp4
+pip install playwright edge-tts pillow
 ```
+*(Skill otomatik olarak önce 3 tema önerir, seçiminize göre kodu yazar, `qa_contact_sheet.py` ile kendini gözüyle denetler ve `render_shorts.py` ile MP4'ü teslim eder.)*
 
 ### 2) Claude Web / Claude Desktop (Kod Yazmadan)
 1. Bu repodaki [`tr-viral-animasyon-shorts.zip`](tr-viral-animasyon-shorts.zip) dosyasını indirin.
 2. Claude'da **Settings → Capabilities → Skills** (veya yeni bir **Project → Project Knowledge**) bölümüne yükleyin.
-3. Yeni bir sohbet açıp şu kısa cümleyi yazın:
+3. Yeni bir sohbet açıp konunuzu yazın:
    ```text
-   "Gökyüzü neden mavi?" konusunda Türkçe bir YouTube Shorts animasyonu yap. Sinematik geçişli, altyazılı ve ses efektli olsun.
+   "Gökyüzü neden mavi?" konusunda Türkçe bir YouTube Shorts animasyonu yap.
    ```
-   Tarayıcıda açılan animasyondaki **⬇ Video kaydet** butonuna basarak tek tıkla videoyu indirebilirsiniz.
+   Claude önce 3 görsel tema önerecek, seçtiğiniz temayla sinematik animasyonu üretecektir. Tarayıcıdaki **⬇ Video kaydet** butonuyla videoyu indirebilirsiniz.
 
 ### 3) ChatGPT (GPT-6.3 Astra)
 [`skills/tr-viral-animasyon-shorts/SKILL.md`](skills/tr-viral-animasyon-shorts/SKILL.md) dosyasını açıp içeriğini kopyalayın; yeni bir **Custom GPT (Talimatlar)** veya sohbetin ilk mesajına yapıştırıp konunuzu yazın.
