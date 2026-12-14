@@ -50,9 +50,9 @@ Animasyonu kodladıktan sonra **henüz MP4 render almadan ve kullanıcıya tesli
 2. Çıkan **`qa_grid.png`** görselini **kendi dosya/görsel okuma aracınla KENDİ GÖZÜNLE İNCELE!**
 3. Her kareyi şu **7 acımasız kriterle** denetle:
    - **Safe-Zone & Çakışma:** Altyazı karakterin yüzünü veya ana objeyi kapatıyor mu? Kırmızı alt (`%82`) veya sağ (`%84`) YouTube arayüz çizgisine taşan öğe var mı?
-   - **Çizim Kalitesi:** Kaba dikdörtgen/çöp adam gibi basit, tatminsiz duran bir obje var mı?
+   - **Çizim Kalitesi & Boşluk Testi (1 NUMARALI RET SEBEBİ!):** Herhangi bir karede boş/düz koyu bir arka planın ortasında tek başına yüzen bir obje, havada asılı göz veya soluk radyal ışık topu (Unity/demo slop) var mı? **Tek bir karede bile varsa ANINDA FAIL say ve gerçek 3 katmanlı mekan/illüstrasyonla baştan çiz!**
    - **Geçiş Sürekliliği:** Geçiş karelerinde siyah boşluk, kopuk katman veya slayt gibi sert kesme görünüyor mu?
-   - **Renk & Kontrast:** Aşırı neon slop (`Sat > 110`) veya arka planla karışıp okunmayan yazı var mı?
+   - **Renk & Canlılık:** Soluk/ölü koyu ekran veya ucuz göz yakıcı neon slop (`Sat > 110`) var mı? Her kare dondurulduğunda tek başına canlı bir çizgi film illüstrasyonu gibi duruyor mu?
    - **Türkçe Karakterler:** `İ, Ğ, Ü, Ş, Ö, Ç` harfleri eksiksiz ve temiz mi?
    - **Tutarlılık:** Karakterin kıyafeti, yüzü, renkleri tüm karelerde tutarlı mı?
    - **İlk Bakış Etkisi:** *"Ben bunu telefonumda görsem kaydırmayı durdurur muyum?"*
@@ -109,9 +109,16 @@ PowerPoint slaytı çevirir gibi her 2 saniyede bir ekranı `şak` diye bambaşk
 4. **Şekil Dönüşümü (Visual Morph):** Önceki sahnenin dalgaları/objeleri kaybolmadan doğrudan yeni sahnenin elemanına dönüşsün.
 5. **Dairesel İris / Maske Açılışı (Organic Reveal):** Dairesel bir obje genişleyerek yeni dünyayı maske içinden açsın.
 
-**Renk & Kalite (OpenCV Bulguları):**
-- Aşırı neon AI slop (`Sat: 116`) kaybeder; **dengeli sinematik palet (`Sat: ~80–98`)** kazanır.
-- Katmanlı vektör karakter (saç, göz kırpma, mimik, yumuşak gölge) + her sahnede sürekli mikro kamera hareketi (`easeInOutCubic`).
+**Görsel Zenginlik, Renk ve Anti-Slop Kuralları (KESİN YASAKLAR!):**
+- **BOŞLUKTA YÜZEN TEK OBJE YASAK ("No Floating Void / Unity Demo Slop"):** Düz koyu lacivert/siyah boş bir ekranın ortasında tek başına asılı duran bir göz, soluk radyal ışık topu, tek bir ikon veya tek bir şekil çizmek **KESİNLİKLE YASAKTIR!**
+  - *Yanlış:* Siyah boşlukta tek başına yüzen göz / boşlukta soluk mavi top.
+  - *Doğru:* Çocuğun yüzüne tam yakın çekim (ten, saç telleri, kaş, çiller, gözün içinde gökyüzü yansıması); karışım sahnesinde çocuğun baş silüeti veya ufuk manzarası içinde canlı boya/renk dalgaları!
+- **ZORUNLU 3 KATMANLI SAHNE (Ön Plan + Orta Plan + Arka Plan):** Her sahnede gerçek, yaşayan bir mekan kur:
+  1. **Arka Plan (Background):** Zengin gökyüzü, tepeler, şehir/oda/laboratuvar veya uzaysa derin bulutsu/gezegen/yıldız katmanları (uzay sahnesi dışında karanlık boşluk KULLANMA!).
+  2. **Orta Plan (Midground):** Ana karakter/aksiyon + çevreyle etkileşen yardımcı objeler.
+  3. **Ön Plan (Foreground):** Derinlik veren çimenler, yapraklar, bulut kenarları veya hafif kağıt/illüstrasyon dokusu.
+- **UCUZ NEON GLOW YERİNE CEL-SHADING & CANLI PALET:** Bulanık `radialGradient` neon toplarla sahne geçiştirme; net vektör formlar, katmanlı çizgi film gölgelemeleri (**cel-shading**), belirgin yumuşak konturlar ve **canlı ama dengeli çizgi film renkleri (`Sat: ~82–98`, yüksek kontrast)** kullan — ne göz yakan ucuz neon slop, ne de soluk ölü koyu ekran!
+- **Karakter & Kamera:** Katmanlı vektör karakter (saç, göz kırpma, mimik, kıyafet detayı, yumuşak gölge) + her sahnede sürekli mikro kamera hareketi (`easeInOutCubic`).
 - **9:16 Safe Zone:** Ana aksiyon `y = %18–%68`, sarı (`#FACC15`) vurgulu kalın Türkçe altyazı (`2–4` kelime) `y = %70–%78`, alt `%18` ve sağ `%16` boş.
 
 ---
