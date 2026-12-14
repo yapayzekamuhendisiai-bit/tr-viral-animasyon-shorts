@@ -6,19 +6,26 @@ YouTube Türkiye'deki **90 saf animasyon kanalının 2.251 Shorts videosu** (79'
 
 ## 🚀 Nasıl Kurulur ve Kullanılır?
 
-### 1) Claude Code / Antigravity / Cursor (Tek Komutla)
+### 1) Claude Code / Antigravity / Cursor (Tek Komutla — Doğrudan MP4 Render Destekli!)
 ```bash
 npx skills add yapayzekamuhendisiai-bit/tr-viral-animasyon-shorts
 ```
 veya `skills/tr-viral-animasyon-shorts/` klasörünü doğrudan `~/.claude/skills/` dizinine kopyalayın.
+
+Terminal/ajan ortamında skill otomatik olarak hem sürekli sinematik geçişli (slayt olmayan!) animasyonu üretir hem de yerleşik **`scripts/render_shorts.py`** motoruyla **Türkçe seslendirmeli (`edge-tts` veya kendi sesin) + ses efektli + altyazılı `1080×1920 .mp4`** videosunu doğrudan render eder:
+```bash
+pip install playwright edge-tts
+python skills/tr-viral-animasyon-shorts/scripts/render_shorts.py shorts.html -o cikti.mp4
+```
 
 ### 2) Claude Web / Claude Desktop (Kod Yazmadan)
 1. Bu repodaki [`tr-viral-animasyon-shorts.zip`](tr-viral-animasyon-shorts.zip) dosyasını indirin.
 2. Claude'da **Settings → Capabilities → Skills** (veya yeni bir **Project → Project Knowledge**) bölümüne yükleyin.
 3. Yeni bir sohbet açıp şu kısa cümleyi yazın:
    ```text
-   tr-viral-animasyon-shorts skill'ini kullanarak "Gökyüzü neden mavi?" konusunda Türkçe bir YouTube Shorts animasyonu yap. Tarayıcıda 9:16 dikey olarak oynayan tek bir HTML dosyası olsun, altyazısı ve ses efektleri içinde olsun.
+   "Gökyüzü neden mavi?" konusunda Türkçe bir YouTube Shorts animasyonu yap. Sinematik geçişli, altyazılı ve ses efektli olsun.
    ```
+   Tarayıcıda açılan animasyondaki **⬇ Video kaydet** butonuna basarak tek tıkla videoyu indirebilirsiniz.
 
 ### 3) ChatGPT (GPT-6.3 Astra)
 [`skills/tr-viral-animasyon-shorts/SKILL.md`](skills/tr-viral-animasyon-shorts/SKILL.md) dosyasını açıp içeriğini kopyalayın; yeni bir **Custom GPT (Talimatlar)** veya sohbetin ilk mesajına yapıştırıp konunuzu yazın.

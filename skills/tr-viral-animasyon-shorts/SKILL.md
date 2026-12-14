@@ -3,25 +3,25 @@ name: tr-viral-animasyon-shorts
 description: >
   YouTube Türkiye'deki 90 saf animasyon kanalının 2.251 Shorts videosu ve aynı kanallardaki
   en çok patlayan vs en çok çakılan 28 videonun (OpenCV + Whisper) derin analiziyle çıkarılmış
-  veri tabanlı Türkçe viral animasyon Shorts üretim skill'i. Senaryo, saniye bazlı storyboard,
-  seslendirme metni, başlık ve tek dosya HTML5/Canvas/SVG animasyon kodu veya AI görsel/video
-  promptları üretmek için kullan.
+  veri tabanlı Türkçe viral animasyon Shorts üretim skill'i. Senaryo, sürekli sinematik
+  kamera geçişli (slayt olmayan!) 9:16 2D animasyon ve doğrudan sesli + SFX'li 1080x1920 MP4
+  video render'ı üretmek için kullan.
 ---
 
-# Türkçe Viral Animasyon Shorts Üretim Skill'i (Veri Destekli)
+# Türkçe Viral Animasyon Shorts Üretim Skill'i (v2 — Sinematik Geçiş + Otomatik MP4 Render)
 
-Bu skill, YouTube Türkiye'deki **90 saf animasyon kanalından çekilen 2.251 Shorts videosu** (79'u 50.000 abone altı yükselen kanal) ve aynı kanallardan eşleştirilmiş **14 Kazanan (medyan ~1M izlenme) vs 14 Kaybeden (medyan ~1.7K izlenme)** videonun kare-kare görsel ve ses transkripti analizinden türetilmiştir.
+Bu skill, YouTube Türkiye'deki **90 saf animasyon kanalından çekilen 2.251 Shorts videosu** (79'u 50.000 abone altı yükselen kanal) ve aynı kanallardan eşleştirilmiş **14 Kazanan (medyan ~1M izlenme) vs 14 Kaybeden (medyan ~1.7K izlenme)** videonun kare-kare görsel (OpenCV) ve ses transkripti (Whisper) analizinden türetilmiştir.
 
-Kullanıcı bir konu verdiğinde (veya sıfırdan viral konu istediğinde) aşağıdaki **7 veri kuralına eksiksiz uyarak** üretim yap.
+Kullanıcı bir konu verdiğinde (veya sıfırdan viral konu istediğinde) aşağıdaki **8 veri ve sinematografi kuralına eksiksiz uyarak** üretim yap.
 
 ---
 
 ## 1. Süre Kuralı — "Ölüm Vadisi"nden Kaçın
 
 Veride süre dağılımı net bir **U-Eğrisi** oluşturur:
-- **Mod A — Hızlı Vuruş (`16–25 sn`):** En yüksek viralite oranı (**%18,6**). Tek bir vurucu komedi anı, evrensel yaşanmışlık ("relatable") veya şok eden tek gerçek için kullan.
+- **Mod A — Hızlı Vuruş (`16–25 sn`):** En yüksek viralite oranı (**%18,6**). Tek bir vurucu komedi anı, evrensel yaşanmışlık ("relatable") veya şok eden tek bilimsel gerçek için kullan.
 - **Mod B — Hikaye / Twist (`52–72 sn`):** En yüksek medyan izlenme (**29.518**) ve beğeni oranı. Gerçek bir karakter, çatışma, somut detay ve son saniyede vurucu bir kırılma (twist) içeren mini öyküler için kullan.
-- **YASAK BÖLGE (`30–45 sn` — Ölüm Vadisi):** Viralite **%10,4**'e, medyan izlenme **2.840**'a çöker. Ne hızlı döngüye girecek kadar kısa, ne de hikaye kuracak kadar uzundur. **Asla 32–45 saniyelik senaryo yazma.**
+- **YASAK BÖLGE (`30–45 sn` — Ölüm Vadisi):** Viralite **%10,4**'e, medyan izlenme **2.840**'a çöker. **Asla 32–45 saniyelik senaryo yazma.**
 
 ---
 
@@ -30,98 +30,100 @@ Veride süre dağılımı net bir **U-Eğrisi** oluşturur:
 Kazanan videolarda konuşma ortalama **0.0–0.5 sn** içinde başlar ve ilk 3 saniyede görsel hareket enerjisi kaybedenlerden **%17 daha yüksektir**.
 
 ### 5 Kanıtlanmış Türkçe Kanca Şablonu (Birini Seç)
-1. **Kırılan Rutin (En yüksek viralite — 613x kanıtlı):** Somut bir alışkanlık + onun bugün bozulması.
-   - *Örnek yapı:* `"[Kişi] [X] yıldır her sabah [saat/rutin] yapardı… bugün yapmadı."`
-2. **Diyalogla Olayın Ortasına Düşme (0.0s Aksiyon):** Açıklama yapmadan doğrudan utanç/gerilim/komedi diyaloğuyla başla.
-   - *Örnek yapı:* `"— Hadi ayakkabıları çıkarın ayıp olmasın. — Anne, çorabım delik!"`
-3. **Bildik Gerçeği Ters Yüz Etme (4–6 Kelime Şok):** Herkesin bildiği bir nesne veya olayı şok edici bir iddiayla kır.
-   - *Örnek yapı:* `"Futbol topu aslında küptü."` / `"Japonya'da para verip tek gecede ortadan kaybolabilirsin."`
-4. **Şimdiki Zaman 3 Somut Eylem:** Karakteri ilk 3 saniyede 3 görsel fiil yaparken yakala.
-   - *Örnek yapı:* `"Genç bir kadın saçını kesiyor, adından tek bir harfi siliyor ve erkek kılığında yola çıkıyor."`
-5. **İmkansız Görünen Somut Sayı/Paradoks:**
-   - *Örnek yapı:* `"Sadece 23 kişilik bir sınıfta iki kişinin doğum gününün aynı olma ihtimali %50'den fazla."`
+1. **Kırılan Rutin (613x kanıtlı):** `"[Kişi] [X] yıldır her sabah [saat/rutin] yapardı… bugün yapmadı."`
+2. **Diyalogla Olayın Ortasına Düşme (0.0s Aksiyon):** `"— Hadi ayakkabıları çıkarın ayıp olmasın. — Anne, çorabım delik!"`
+3. **Bildik Gerçeği Ters Yüz Etme (4–6 Kelime Şok):** `"Gökyüzü aslında mor olmalıydı."` / `"Futbol topu aslında küptü."`
+4. **Şimdiki Zaman 3 Somut Eylem:** `"Genç bir kadın saçını kesiyor, adından tek bir harfi siliyor ve erkek kılığında yola çıkıyor."`
+5. **İmkansız Görünen Somut Sayı/Paradoks:** `"Sadece 23 kişilik bir sınıfta iki kişinin doğum gününün aynı olma ihtimali %50'den fazla."`
 
-### KESİNLİKLE YASAK AÇILIŞLAR (Kaybedenlerde Ortak Hata)
+### KESİNLİKLE YASAK AÇILIŞLAR
 - `"Merhaba arkadaşlar, bugün sizlere..."`
-- `"X hakkında şunu biliyor muydunuz?"` (Klişe ders/ansiklopedi girişi — kaybedenlerde 200x düşük performans!)
-- `"Miras davaları uzun sürer derler..."` gibi genel/soyut kompozisyon girişleri.
-- İlk 2 saniyede sessizlik veya sadece arka plan müziğiyle yavaş açılış.
-- `"Part 2 / Bölüm 5"` veya `"Tam hali kanalımda"` (Tanıtım/fragman hissi izlenmeyi 150x düşürür!).
+- `"X hakkında şunu biliyor muydunuz?"` (Ansiklopedi girişi — kaybedenlerde 200x düşük performans!)
+- İlk 2 saniyede sessizlik, sabit başlık kartı veya `"Part 2 / Tam hali kanalımda"` fragman girişi.
 
 ---
 
 ## 3. Senaryo ve Dil Kuralları (Somutluk + Doğal Tempo)
 
-- **Konuşma Hızı:** **`1.9 – 2.1 kelime/saniye`** (Mod A `20 sn` = **36–44 kelime**; Mod B `60 sn` = **110–130 kelime**). Aşırı hızlı robotik okuma (`>2.35 kelime/sn`) kaybedenlerde daha yaygındır — cümleler kısa, vurgulu ve nefesli olmalı.
-- **Somut Detay Kuralı (Show, Don't Lecture):** Soyut kavram veya ansiklopedi tanımı (*"buna Zeigarnik etkisi denir"*, *"dünyayı kurtarmak için..."*) yerine **spesifik saat, rakam, mekan, jest** kullan (`07.12`, `2.190 tane`, `50.000 yen`, `parmağını kıvırıp penguen gibi yürüdün`).
-- **Ters Köşe / Çatışma Akışı (Mod B `52–72 sn` için):**
-  - `0–3 sn`: Kanca (olayın göbeği)
-  - `3–15 sn`: Somut karakter + durumun kurulması (kısa diyalog veya şimdiki zaman)
-  - `15–38 sn`: Gerilimin / engelin / absürtlüğün 2 kademe büyümesi
-  - `38–55 sn`: Zirve yüzleşme veya ters köşe (twist)
-  - `55–65 sn`: **1–5 kelimelik tokat gibi final cümlesi!**
+- **Konuşma Hızı:** **`1.9 – 2.1 kelime/saniye`** (Mod A `22 sn` = **38–46 kelime**; Mod B `60 sn` = **110–130 kelime**). Aşırı hızlı robotik okuma (`>2.35 kelime/sn`) kaybedenlerde yaygındır — cümleler kısa, vurgulu ve nefesli olmalı.
+- **Somut Detay Kuralı (Show, Don't Lecture):** Soyut ansiklopedi açıklaması yerine spesifik saat, rakam, mekan, jest kullan (`07.12`, `8 dakika`, `9 kat`, `2.190 tane`).
 
 ---
 
 ## 4. Final Cümlesi Kuralı — Vaaz ve Zorlama CTA Yasak!
 
-Kazananların son cümlesi izleyiciyi 1 saniye durdurup videoyu başa sardırır veya paylaşmaya iter:
-- **1–4 Kelimelik Duygusal/Şok Punchline:** `"2.190 tane anne. Saydım."` / `"Oğlunuz gitmeyi seçmiş."` / `"Kocabıyık."`
-- **İronik Döngü:** Başta verilen sözün sonunda ironik biçimde tekrarlanması.
-- **Katılımcı Oyun CTA (Yalnızca konu doğal bir oyun yaratıyorsa):** `"Doğum gününü yorumlara yaz, ikizini bul."` (%3,09 yorum oranı — normalin 100 katı!).
-- **KESİNLİKLE YASAK FİNALLER:**
-  - `"Beğendiyseniz abone olmayı unutmayın."`
-  - `"Sizce kim haklı? Yorumlara yazın."` (Konuda gerçek bir ikilem yoksa yapay durur.)
-  - Uzun ahlak dersi / vaaz cümleleri.
+- **1–4 Kelimelik Tokat Gibi Punchline / Twist:** `"Beynin ortalamayı alıyor: Mavi."` / `"2.190 tane anne. Saydım."` / `"Oğlunuz gitmeyi seçmiş."`
+- **İronik Döngü:** Başta söylenen iddiayı veya sözü son saniyede ters köşeyle kapat.
+- **KESİNLİKLE YASAK:** `"Beğendiyseniz abone olmayı unutmayın"`, dev kırmızı `"TAKİP ET"` butonu, zorlama `"Yorumlara yaz"`, uzun ahlak dersi.
 
 ---
 
-## 5. Görsel Yönetim, Tempo ve Renk Paleti (OpenCV Bulguları)
+## 5. Sinematografi ve Sürekli Geçiş Kuralları (SLAYT GİBİ HARD-CUT YASAK!)
 
-- **Sahne Değişim Hızı:** Her **`1.5 – 2.1 saniyede`** bir görsel kesme, açı değişimi, karakter mimik geçişi veya kamera yakınlaştırması yap (Mod B duygusal diyalogda bile en fazla `3.0–3.5 sn` sabit kal).
-- **İlk 3 Saniye Hareketi:** İlk kare asla hareketsiz slayt olmasın — anında karakter hareketi, kamera zoom/pan veya ekrana giren obje olsun.
-- **Dengeli Sinematik Renk Paleti (Slop Karşıtı Kural):** Veride kaybedenlerin renk doygunluğu aşırı yüksek (`Sat: 115.7` — ucuz neon AI slop), kazananlarınki ise **dengeli ve sıcak (`Sat: ~80–98`, yüksek kontrast `~50–65`)** çıkmıştır.
-  - Sıcak pastel/kitap illüstrasyonu, sinematik gece-kehribar veya temiz 2D çizgi-roman paleti kullan; göz yakıcı neon gradyanlardan kaçın.
-- **9:16 Güvenli Alan (Safe Zone):**
-  - Ana karakter ve aksiyon: `y = %18 – %72`
-  - Kalın, yüksek kontrastlı Türkçe altyazı (2–4 kelimelik kısa gruplar, vurgu kelimesi sarı `#FACC15`): `y = %68 – %78`
-  - Sağ kenar (`x > %84`) ve alt kısım (`y > %80`) YouTube Shorts arayüzü için boş bırakılır.
+**EN KRİTİK GÖRSEL KURAL:** PowerPoint slaytı çevirir gibi her 2 saniyede bir ekranı `şak` diye bambaşka bir sahneye kesmek (**hard cut**) KESİNLİKLE YASAKTIR! Animasyon tek bir yaşayan 2D dünya içinde akmalıdır.
+
+### Zorunlu 5 Sinematik Geçiş Tekniği (Her Sahne Arasında Kullan!)
+Her iki sahne arasında **`0.45 – 0.75 saniyelik` bağlantılı sinematik köprü** kur:
+1. **Dikey Kamera Yükselişi / İnişi (Vertical Camera Pan / Ascent):** Önceki sahneden yukarı/aşağı kayarak yeni katmana çık (ör. yerdeki çocuktan bulutları delip uzaya/Güneş'e yükselmek — tek sürekli dünya koordinatı!).
+2. **Nesne Takip Çekimi (Tracking Shot):** Sahnedeki hareketli objeyi (foton, araba, kuş, mermi, kağıt) kamera takip ederek yeni mekana taşı (ör. Güneş'ten çıkan ışık demetini Dünya atmosferine kadar takip etmek).
+3. **Makro Dalış / Geri Çekilme (Match-Cut Zoom-In / Pull-Back):** Önceki sahnedeki bir objenin içine sonuna kadar zoom yapıp yeni sahneyi onun içinden aç (ör. Dünya atmosfer çizgisine zoom yapıp `N₂/O₂` moleküllerine dalmak; ya da göz bebeğinden geri çekilip gökyüzüne çıkmak!).
+4. **Şekil Dönüşümü (Visual Morph / Bridge):** Önceki sahnedeki çizgiler/parçacıklar kaybolmadan doğrudan yeni sahnenin elemanına dönüşsün (ör. saçılan 6 renkli ışık dalgalarının eğilip doğrudan 6 renkli bar grafiği sütunlarına dönüşmesi).
+5. **Dairesel İris / Maske Açılışı (Organic Reveal):** Sahnedeki dairesel bir obje (göz bebeği, güneş, ay, ışık halkası) büyüyerek yeni sahneyi maske içinden açsın.
+
+### Görsel Tempo, Renk Paleti ve Güvenli Alan (OpenCV Bulguları)
+- **Görsel Ritim:** Her **`1.8 – 2.4 saniyede`** bir yeni görsel olay, kamera fazı veya anlatı adımı yaşansın (asla 3 saniye boyunca durağan resim kalmasın).
+- **Dengeli Sinematik Renk Paleti (Neon Slop YASAK):** Veride kaybedenler aşırı neon (`Sat: 116`), kazananlar dengeli/sıcak sinematik palet (`Sat: ~80–98`) kullanır. Sıcak kitap illüstrasyonu / Kurzgesagt paleti seç.
+- **Karakter Kalitesi:** Asla kaba çöp adam / düz dikdörtgen kullanma. Katmanlı vektör karakter (saç, göz kırpma, mimik, yumuşak gölge, paralaks bulut/parçacık).
+- **9:16 Safe Zone:** Ana aksiyon `y = %18–%68`, büyük sarı-beyaz vurgulu Türkçe altyazı (`2–4` kelimelik parçalar) `y = %70–%78`, sağ kenar (`x > %84`) ve alt kısım (`y > %82`) YouTube Shorts arayüzü için boş.
 
 ---
 
 ## 6. Başlık ve Paketleme Kuralı (Veri Kanıtlı)
 
-- **Kısa Başlık (`< 40 karakter`):** Veride 40 karakter altı başlıklar **26.026** medyan izlenme alırken, 70+ karakter başlıklar **4.500**'de kalıyor (**5.8 kat fark**).
-- **Başlıkta `#Hashtag` KOYMA:** Hashtagsiz başlıklar **14.997** medyan, hashtagliler **6.314** medyan (**2.4 kat fark**). Hashtagleri sadece açıklama kutusunun en altına (en fazla 3–5 tane) koy.
-- **Soru (`?`) yerine Keskin İfade / Yarım Cümle (`…`) / Ünlem (`!`):** Ünlemli ve yarım bırakılmış merak cümleleri soru başlıklarından **2.1 kat** daha yüksek medyan izlenme alıyor.
+- **Kısa Başlık (`<40 karakter`):** 40 karakter altı başlıklar `>70` karakterden **5,8 kat** daha çok izlenir.
+- **Başlıkta `#Hashtag` KOYMA:** Hashtagsiz başlıklar **2,4 kat** daha çok izlenir (hashtagleri sadece açıklamanın en altına 3–4 adet koy).
+- **Soru (`?`) yerine Keskin İfade (`…` veya `!`):** Ünlem/yarım cümle başlıkları soru başlıklarından **2,1 kat** üstündür.
 
 ---
 
-## 7. Standart Çıktı Formatı (Her İstek İçin Üret)
+## 7. Teslimat ve Doğrudan MP4 Render Standardı
 
-Kullanıcı bir konu veya animasyon Shorts istediğinde her zaman şu **5 bloğu** eksiksiz üret:
+Kullanıcı *"Shorts animasyonu yap"* dediğinde, sadece HTML verip bırakma — **çalıştığın ortama göre doğrudan YouTube'a yüklenebilir video çıktısı sun**:
 
-1. **Format & Strateji Kararı:** Seçilen mod (`Mod A: 16–25 sn` veya `Mod B: 52–72 sn`), hedef kelime sayısı, seçilen kanca tipi ve renk paleti.
-2. **3 Kısa Başlık Adayı:** Hepsi `<40` karakter, hashtagsiz, merak uyandıran.
-3. **Seslendirme Metni (Sade, Doğal Türkçe):** Parantez içi sahne notu olmadan, doğrudan mikrofondan okunabilecek veya TTS'e verilebilecek temiz metin (hedef `1.9–2.1 kelime/sn`).
-4. **Saniye Bazlı Storyboard Tablosu (`1.5–2.2 sn` dilimler):** Her dilim için `Zaman | Söz / Diyalog | Görsel Sahne & Kamera Hareketi | Ekrandaki Altyazı | Ses Efekti (SFX)`.
-5. **Üretim Çıktısı (Kullanıcının seçimine göre — eğer kullanıcı "Shorts animasyon yap" derse varsayılan olarak Seçenek A'yı tek çalışan HTML dosyası olarak üret!):**
-   - **Seçenek A — Tek Dosya Stüdyo Kalitesi 9:16 HTML5 Canvas/SVG Animasyon (`shorts.html`):**
-     - **Çözünürlük & Çerçeve:** Tarayıcıda tam ortalı `9:16` dikey telefon sahnesi (`1080×1920` mantıksal koordinat, `devicePixelRatio` keskinliği, kenarda küçük "Oynat / Yeniden Başlat / Tam Ekran" butonları — video oynarken sahne üstünde hiçbir arayüz kalabalığı olmaz!).
-     - **İllüstrasyon Kalitesi (Slop Karşıtı):** Asla kaba düz kutular veya basit çöp şekillerle geçiştirme! **Kurzgesagt / modern 2D editoryal çizgi film** kalitesinde: katmanlı vektör karakterler/objeler, yumuşak gölgeler, paralaks bulut/parçacık katmanları, ışın/parçacık efektleri, karakter göz kırpma/mimik hareketleri ve **her sahnede sürekli mikro kamera hareketi** (`easeInOutCubic` zoom/pan + sahne geçişlerinde hızlı `whoosh/wipe/zoom-cut`).
-     - **Senkronize Seslendirme & SFX:**
-       - `Web Audio API` ile her sahne değişiminde yumuşak hava geçişi (`filtered noise whoosh`), vurgu/twist anında sinematik bas vuruşu (`sub-bass thud`) ve konuya uygun hafif ortam/aksiyon efektleri sentezle (kullanıcı "Oynat"a bastığında sesler otomatik çalışsın).
-       - Seslendirme zamanlamasıyla milisaniye senkronize **kalın, konturlu, 2–4 kelimelik sarı (`#FACC15`) vurgulu Türkçe altyazı** (`y = %70–%77` güvenli bölgede, kelime vurgusu canlı değişsin!).
-     - **Ayrıca ekranda/kodun yanında:** Kullanıcının kendi sesiyle veya TTS ile seslendirebilmesi için temiz **saniye-saniye seslendirme metnini** ve **<40 karakter hashtagsiz 3 başlık adayını** da ver.
-   - **Seçenek B — AI Görsel & Video Prompt Paketi:** Kullanıcı özellikle Midjourney/Runway/Veo/Kling promptu isterse; karakter tutarlılığı sabitlenmiş (`Character Sheet` tanımlı), her sahne için sinematik stil-tutarlı İngilizce promptlar üret.
+### A) Deterministik Animasyon Kodu (`shorts.html`)
+Her zaman tek dosya `1080×1920` HTML5 Canvas animasyonu üret ve şu iki global kancayı mutlaka `window` üzerine ekle (otomatik MP4 render motoru bunları kullanır):
+```javascript
+window.__SHORTS_META = {
+  duration: 22.0, // toplam saniye
+  fps: 30,
+  lines: [
+    { start: 0.2, end: 2.0, text: "Gökyüzü aslında mor olmalıydı." },
+    // ... tüm seslendirme satırları
+  ],
+  sfx: [
+    { time: 2.0, type: "whoosh" },
+    { time: 18.8, type: "boom" }
+  ]
+};
+window.__renderFrame = function(t) {
+  // t saniyesindeki tam 1080x1920 kareyi canvas'a deterministik olarak çizer!
+};
+```
+Ayrıca HTML'in içinde tarayıcıdan izleyenler için `▶ Oynat` ve `⬇ Video kaydet (WebM)` butonları da bulunsun (oynatılırken/render edilirken tuval üzerinde hiçbir UI görünmez).
+
+### B) Otomatik `1080×1920 MP4` Render (Claude Code / Antigravity / Terminal Ortamı)
+Eğer terminal erişimin varsa, `shorts.html` dosyasını oluşturduktan hemen sonra bu skill ile gelen **`scripts/render_shorts.py`** scriptini çalıştırıp **gerçek Türkçe seslendirmeli (`edge-tts` veya kullanıcının kendi sesi) + organik SFX'li + altyazılı, YouTube'a doğrudan yüklenmeye hazır `.mp4` dosyasını** üret ve kullanıcıya teslim et!
+```bash
+python scripts/render_shorts.py shorts.html -o cikti_shorts.mp4
+```
+*(Kullanıcı kendi ses kaydını vermek isterse: `--voice kendi_sesim.wav`)*
 
 ---
 
-## Son Kontrol (Teslim Etmeden Önce Kendini Denetle)
-- [ ] Süre `32–45 sn` Ölüm Vadisi'nden uzak mı?
-- [ ] İlk cümlede `"Merhaba"`, `"Biliyor muydunuz"`, `"Part X"` gibi yasaklı giriş yok mu?
-- [ ] İlk 0.5 saniyede konuşma/aksiyon başlıyor mu?
-- [ ] Metinde en az 2 somut detay (saat, sayı, spesifik nesne/jest) var mı?
-- [ ] Final cümlesi `"abone ol"` veya vaaz değil, keskin bir punchline/twist mi?
-- [ ] Başlık `<40` karakter ve hashtagsiz mi?
-- [ ] Görsel plan her `~1.8–2.2` saniyede bir değişiyor ve renkler aşırı neon değil dengeli mi?
+## 8. Son Kontrol (Teslim Etmeden Önce)
+- [ ] Süre `32–45 sn` Ölüm Vadisi'nden uzak mı (`16–25 sn` veya `52–72 sn`)?
+- [ ] Sahne geçişleri **slayt gibi hard-cut değil**, kamera/nesne bağlantılı **sinematik geçişli** mi?
+- [ ] İlk cümle yasaklı klişelerden arındırılmış ve `0.0–0.5 sn` içinde başlıyor mu?
+- [ ] Final cümlesi `"abone ol/takip et"` değil, `1–4` kelimelik keskin punchline mı?
+- [ ] Renk paleti aşırı neon değil, dengeli sinematik mi?
+- [ ] `window.__SHORTS_META` ve `window.__renderFrame(t)` tanımlı mı, terminal ortamındaysan `.mp4` render alındı mı?
