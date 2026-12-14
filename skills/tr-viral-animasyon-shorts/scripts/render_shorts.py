@@ -118,25 +118,37 @@ def build_audio_track(meta, tmpdir, out_wav, voice_override=None, tts_voice="tr-
             mp3_p = os.path.join(tmpdir, f"tts_{idx:02d}.mp3")
             wav_p = os.path.join(tmpdir, f"tts_{idx:02d}.wav")
             tts_line_to_mp3(txt, mp3_p, voice=tts_voice, rate=tts_rate)
-            # Decode & trim leading/trailing silence
+            # Decode cleanly and trim ONLY outer silence safely in Python (never truncates mid-sentence!)
             subprocess.run([
                 "ffmpeg", "-y", "-v", "error", "-i", mp3_p,
-                "-af", "silenceremove=start_periods=1:start_silence=0.02:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,areverse",
                 "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", wav_p
             ], check=True)
             with wave.open(wav_p, "rb") as wf:
-                dur_line = wf.getnframes() / sr
-            if dur_line > max_slot and dur_line > 0.2:
-                ratio = min(1.38, dur_line / max_slot)
-                wav_fit = os.path.join(tmpdir, f"tts_{idx:02d}_fit.wav")
-                subprocess.run([
-                    "ffmpeg", "-y", "-v", "error", "-i", wav_p,
-                    "-af", f"atempo={ratio:.3f}", "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", wav_fit
-                ], check=True)
-                wav_p = wav_fit
-            with wave.open(wav_p, "rb") as wf:
                 raw = wf.readframes(wf.getnframes())
             samps = struct.unpack("<" + "h" * (len(raw) // 2), raw)
+            thr = 160
+            s_idx = 0
+            while s_idx < len(samps) and abs(samps[s_idx]) < thr: s_idx += 1
+            e_idx = len(samps)
+            while e_idx > s_idx and abs(samps[e_idx - 1]) < thr: e_idx -= 1
+            s_idx = max(0, s_idx - int(0.015 * sr))
+            e_idx = min(len(samps), e_idx + int(0.025 * sr))
+            samps = samps[s_idx:e_idx]
+            dur_line = len(samps) / sr
+            if dur_line > max_slot and dur_line > 0.2:
+                wav_trim = os.path.join(tmpdir, f"tts_{idx:02d}_trim.wav")
+                wav_fit  = os.path.join(tmpdir, f"tts_{idx:02d}_fit.wav")
+                with wave.open(wav_trim, "wb") as wf:
+                    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+                    wf.writeframes(struct.pack("<" + "h" * len(samps), *samps))
+                ratio = min(1.38, dur_line / max_slot)
+                subprocess.run([
+                    "ffmpeg", "-y", "-v", "error", "-i", wav_trim,
+                    "-af", f"atempo={ratio:.3f}", "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", wav_fit
+                ], check=True)
+                with wave.open(wav_fit, "rb") as wf:
+                    raw = wf.readframes(wf.getnframes())
+                samps = struct.unpack("<" + "h" * (len(raw) // 2), raw)
             i0 = int(st * sr)
             for k, s in enumerate(samps):
                 pos = i0 + k
