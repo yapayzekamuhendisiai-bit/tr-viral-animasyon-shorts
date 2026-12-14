@@ -78,10 +78,14 @@ def synth_sfx(total_sec, sfx_events, sr=48000):
         else: add_whoosh(t)
     return buf
 
-async def tts_line_to_mp3(text, out_mp3, voice="tr-TR-AhmetNeural", rate="+10%"):
-    import edge_tts
-    comm = edge_tts.Communicate(text, voice=voice, rate=rate)
-    await comm.save(out_mp3)
+def tts_line_to_mp3(text, out_mp3, voice="tr-TR-AhmetNeural", rate="+10%"):
+    subprocess.run([
+        "python", "-m", "edge_tts",
+        "--voice", voice,
+        f"--rate={rate}",
+        "--text", text,
+        "--write-media", out_mp3
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def build_audio_track(meta, tmpdir, out_wav, voice_override=None, tts_voice="tr-TR-AhmetNeural", tts_rate="+10%"):
     sr = 48000
@@ -113,7 +117,7 @@ def build_audio_track(meta, tmpdir, out_wav, voice_override=None, tts_voice="tr-
 
             mp3_p = os.path.join(tmpdir, f"tts_{idx:02d}.mp3")
             wav_p = os.path.join(tmpdir, f"tts_{idx:02d}.wav")
-            asyncio.run(tts_line_to_mp3(txt, mp3_p, voice=tts_voice, rate=tts_rate))
+            tts_line_to_mp3(txt, mp3_p, voice=tts_voice, rate=tts_rate)
             # Decode & trim leading/trailing silence
             subprocess.run([
                 "ffmpeg", "-y", "-v", "error", "-i", mp3_p,
